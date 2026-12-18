@@ -1,0 +1,77 @@
+name: SpatialOSPro
+options:
+  bundleIdPrefix: com.spatialospro
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    SWIFT_OBJC_BRIDGING_HEADER: ""
+    ENABLE_PREVIEWS: "YES"
+
+targets:
+  SpatialOSPro:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+        excludes:
+          - "**/Localizable.xcstrings"
+    resources:
+      - path: App/Resources/Localizable.xcstrings
+    dependencies:
+      - package: SpatialCore
+        product: SpatialCore
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: "Spatial OS Pro"
+        NSCameraUsageDescription: "تستخدم الكاميرا الخلفية لتتبع اليدين في الواقع المعزز. لا تغادر اللقطات الجهاز أبداً."
+        NSMotionUsageDescription: "تُستخدم بيانات الحركة لتحريك المؤشر الافتراضي برأسك."
+        NSMicrophoneUsageDescription: "لا يتم تسجيل أي صوت، ولن يتم طلب الميكروفون."
+        CADisableMinimumFrameDurationOnPhone: true
+        UIApplicationSupportsIndirectInputEvents: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations_iPad:
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoadsInWebContent: true
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.spatialospro.app
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: "NO"
+        INFOPLIST_FILE: App/Info.plist
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/Frameworks"
+    postCompileScripts: []
+
+packages:
+  SpatialCore:
+    path: SpatialCore
+
+schemes:
+  SpatialOSPro:
+    build:
+      targets:
+        SpatialOSPro: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      # SpatialCore unit tests live in the Swift package; run them with
+      # `swift test` inside SpatialCore/ or via Xcode's package scheme.
